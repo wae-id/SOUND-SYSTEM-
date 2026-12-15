@@ -1,0 +1,811 @@
+/* =========================================================
+   KEONZA AUDIO — RACK UNITS, MIXER, DLMS, POWER AMP & JOBS
+   ========================================================= */
+
+/* Chassis Rack 19-Inch Pro Audio */
+.rack-unit {
+  background: linear-gradient(180deg, #191d24 0%, #13161c 100%);
+  border: 1px solid var(--border-metal);
+  border-radius: 4px;
+  padding: 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.rack-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #242933;
+}
+
+.rack-title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.rack-model {
+  font-size: 9px;
+  color: var(--accent-amber);
+  background: #0d1014;
+  border: 1px solid #2b313c;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.header-indicators {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ================= LED HARDWARE INDICATORS ================= */
+.led-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.led {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #262b33;
+  border: 1px solid #090b0e;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.led-green.on {
+  background-color: var(--led-green);
+  box-shadow: 0 0 7px var(--led-green);
+}
+
+.led-yellow.on {
+  background-color: var(--led-yellow);
+  box-shadow: 0 0 7px var(--led-yellow);
+}
+
+.led-red.on {
+  background-color: var(--led-red);
+  box-shadow: 0 0 8px var(--led-red);
+}
+
+.led-protect.on {
+  background-color: var(--led-protect);
+  box-shadow: 0 0 10px var(--led-protect);
+  animation: protectBlink 0.45s infinite alternate;
+}
+
+@keyframes protectBlink {
+  from { opacity: 1; }
+  to { opacity: 0.35; }
+}
+
+/* ================= FOH MEDIA PLAYER LCD ================= */
+.player-lcd {
+  background: linear-gradient(180deg, #091318 0%, #070e12 100%);
+  border: 1px solid #1d3542;
+  border-radius: 3px;
+  padding: 8px;
+  margin-bottom: 8px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.lcd-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.lcd-track {
+  font-size: 10px;
+  color: #7dd3fc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lcd-time {
+  font-size: 10px;
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.lcd-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #102530;
+  border-radius: 2px;
+  outline: none;
+}
+
+.lcd-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  background: #38bdf8;
+  cursor: pointer;
+}
+
+.player-sources {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.file-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.player-transport {
+  display: grid;
+  grid-template-columns: 1fr auto auto 1.25fr;
+  gap: 6px;
+}
+
+.env-select {
+  font-size: 10px;
+  padding: 6px 5px;
+}
+
+/* ================= MIXER CONSOLE STRIPS ================= */
+.mixer-console-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.channel-strip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #101318;
+  border: 1px solid #242933;
+  border-radius: 3px;
+  padding: 6px 4px;
+  gap: 6px;
+}
+
+.master-strip {
+  background-color: #14171d;
+  border-color: #323946;
+}
+
+.ch-label {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--text-secondary);
+}
+
+.knob-mini-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  height: 36px;
+  justify-content: center;
+}
+
+.micro-lbl {
+  font-size: 8px;
+  color: var(--text-muted);
+  font-weight: 700;
+}
+
+/* VU Meter Column (Master L/R) */
+.vu-column {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+  width: 14px;
+  height: 36px;
+  padding: 2px;
+  background: #080a0d;
+  border: 1px solid #222730;
+  border-radius: 2px;
+}
+
+.vu-seg {
+  flex: 1;
+  width: 100%;
+  border-radius: 1px;
+  background-color: #1d222a;
+}
+
+.vu-seg.green.lit {
+  background-color: var(--led-green);
+  box-shadow: 0 0 4px var(--led-green);
+}
+
+.vu-seg.yellow.lit {
+  background-color: var(--led-yellow);
+  box-shadow: 0 0 4px var(--led-yellow);
+}
+
+.vu-seg.red.lit {
+  background-color: var(--led-red);
+  box-shadow: 0 0 5px var(--led-red);
+}
+
+/* Vertical Hardware Fader */
+.fader-track-wrap {
+  position: relative;
+  width: 36px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 9px,
+    #242a34 9px,
+    #242a34 10px
+  );
+  border-radius: 2px;
+}
+
+input[type="range"].v-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 98px;
+  height: 6px;
+  transform: rotate(-90deg);
+  background: #06080a;
+  border: 1px solid #2c333f;
+  border-radius: 2px;
+  outline: none;
+  touch-action: none;
+}
+
+input[type="range"].v-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 24px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #9ca3af 0%, #e5e7eb 48%, #111827 50%, #d1d5db 52%, #6b7280 100%);
+  border: 1px solid #1f2937;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
+
+input[type="range"].v-fader.fader-red::-webkit-slider-thumb {
+  background: linear-gradient(90deg, #b91c1c 0%, #ef4444 48%, #ffffff 50%, #ef4444 52%, #991b1b 100%);
+  border-color: #450a0a;
+}
+
+.fader-val {
+  font-size: 9px;
+  color: var(--accent-cyan);
+}
+
+.mute-btn {
+  width: 100%;
+  background: #212630;
+  border: 1px solid #323946;
+  border-radius: 2px;
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 5px 2px;
+  cursor: pointer;
+}
+
+.mute-btn.muted {
+  background: #b91c1c;
+  border-color: #ef4444;
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.45);
+}
+
+/* ================= DLMS CROSSOVER & GRAPHIC EQ ================= */
+.preset-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.xover-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.xover-band {
+  background-color: #0f1217;
+  border: 1px solid #252b36;
+  border-radius: 3px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.band-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.band-name {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--accent-amber);
+  letter-spacing: 0.4px;
+}
+
+.mini-mute {
+  background: #14532d;
+  border: 1px solid #22c55e;
+  color: #dcfce7;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.mini-mute.muted {
+  background: #7f1d1d;
+  border-color: #ef4444;
+  color: #fecaca;
+}
+
+.param-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.param-row label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+.param-row label span {
+  color: var(--text-primary);
+}
+
+/* Graphic EQ 5-Band */
+.geq-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding-top: 4px;
+}
+
+.geq-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: #0f1217;
+  border: 1px solid #222730;
+  border-radius: 3px;
+  padding: 6px 2px;
+}
+
+.geq-val {
+  font-size: 9px;
+  color: var(--accent-cyan);
+}
+
+.geq-fader {
+  margin: 34px 0;
+  width: 78px !important;
+}
+
+.geq-freq {
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+/* ================= POWER AMPLIFIER RACK (SAYAP L/R) ================= */
+.rack-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #13161c;
+  border: 1px solid var(--border-metal);
+  border-radius: 4px;
+  padding: 7px 10px;
+  gap: 6px;
+}
+
+.toolbar-info {
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.toolbar-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.wing-rack-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wing-title {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: var(--accent-amber);
+  padding-left: 2px;
+}
+
+.amp-rack-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Individual 2U Power Amplifier Faceplate */
+.amp-unit {
+  background: linear-gradient(180deg, #1d2129 0%, #12151a 100%);
+  border: 1px solid #323946;
+  border-left: 3px solid #4b5563;
+  border-radius: 3px;
+  padding: 8px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.amp-unit.is-clip {
+  border-left-color: var(--led-red);
+}
+
+.amp-unit.is-protect {
+  border-color: #7f1d1d;
+  border-left-color: var(--led-protect);
+  background: linear-gradient(180deg, #271519 0%, #160d10 100%);
+}
+
+.amp-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.amp-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.amp-name {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.amp-assign-badge {
+  font-size: 8px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: #0d1014;
+  border: 1px solid #2f3644;
+  color: var(--accent-cyan);
+  text-transform: uppercase;
+}
+
+.amp-leds {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.amp-ctrl-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.amp-slider-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.amp-slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  color: var(--text-secondary);
+}
+
+.amp-meter-bar {
+  width: 100%;
+  height: 5px;
+  background: #090b0e;
+  border: 1px solid #262c36;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.amp-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #22c55e 0%, #eab308 72%, #ef4444 95%);
+  transition: width 0.06s linear;
+}
+
+.amp-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  color: var(--text-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 5px;
+}
+
+.amp-reset-btn {
+  background: #7f1d1d;
+  border: 1px solid #ef4444;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+/* ================= RIGGING, BOX & CREW ================= */
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field label {
+  font-size: 10px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.rig-item-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid #232832;
+}
+
+.rig-item-row:last-of-type {
+  border-bottom: none;
+}
+
+.rig-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.rig-meta strong {
+  font-size: 11px;
+  color: var(--text-primary);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #0d1014;
+  border: 1px solid #2b323e;
+  border-radius: 3px;
+  padding: 2px;
+}
+
+.step-btn {
+  width: 26px;
+  height: 26px;
+  background: #232833;
+  border: 1px solid #37404f;
+  border-radius: 2px;
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.step-btn:active {
+  background: #333b4a;
+}
+
+.step-val {
+  min-width: 22px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-amber);
+}
+
+.load-indicator {
+  margin-top: 8px;
+  padding: 7px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.load-indicator.status-ok {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #86efac;
+}
+
+.load-indicator.status-warn {
+  background: rgba(234, 179, 8, 0.12);
+  border: 1px solid rgba(234, 179, 8, 0.45);
+  color: #fde047;
+}
+
+.load-indicator.status-danger {
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.55);
+  color: #fca5a5;
+}
+
+/* Crew Section */
+.crew-status-box {
+  background: #0f1217;
+  border: 1px solid #242933;
+  border-radius: 3px;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.crew-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 6px;
+  background: #07090c;
+  border: 1px solid #262d38;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  transition: width 0.2s ease;
+}
+
+.crew-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.crew-actions .pro-btn {
+  font-size: 10px;
+  padding: 8px 4px;
+}
+
+/* ================= JADWAL & EVENT CARDS ================= */
+.schedule-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.job-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.job-card {
+  background: #101319;
+  border: 1px solid #29303c;
+  border-radius: 3px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.job-card.active-job {
+  border-color: var(--accent-amber);
+  background: linear-gradient(180deg, #1b1812 0%, #111318 100%);
+}
+
+.job-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.job-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.job-genre-tag {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.5);
+  color: var(--accent-amber);
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.job-specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.job-spec-item strong {
+  color: var(--text-primary);
+}
+
+.job-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 3px;
+}
+
+.job-actions .pro-btn {
+  flex: 1;
+}
