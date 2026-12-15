@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d0f12" />
+  <title>KEONZA AUDIO — Sound System Indonesia Simulator</title>
+
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/stage.css" />
+  <link rel="stylesheet" href="./css/rack.css" />
+  <link rel="stylesheet" href="./css/modal.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <!-- TOP BAR: Identitas Sound & Status Lapangan -->
+    <header id="top-bar">
+      <div class="brand-group">
+        <button id="btn-edit-brand" class="brand-btn" title="Ubah Nama Sound System">
+          <span class="status-dot" id="system-power-dot"></span>
+          <span id="brand-name-display">KEONZA AUDIO</span>
+          <span class="edit-hint">✎</span>
+        </button>
+        <div class="meta-badges">
+          <span id="badge-mode" class="badge badge-standby">CEK SOUND</span>
+          <span id="badge-venue" class="badge">LAPANGAN</span>
+          <span id="badge-time" class="badge">MALAM</span>
+        </div>
+      </div>
+      <button id="btn-audio-power" class="power-main-btn" aria-label="Aktifkan Sistem Audio">
+        <span class="pwr-icon">⏻</span>
+        <span class="pwr-text">OFF</span>
+      </button>
+    </header>
+
+    <!-- VIEWPORT PANGGUNG & AREA FOH -->
+    <section id="stage-section">
+      <canvas id="stage-canvas"></canvas>
+
+      <!-- Overlay Telemetri Teknis -->
+      <div class="stage-hud-top">
+        <div class="hud-chip">
+          <span class="hud-label">FOH SPL</span>
+          <span id="hud-spl" class="hud-val mono">0.0 dB</span>
+        </div>
+        <div class="hud-chip">
+          <span class="hud-label">AUDIENCE</span>
+          <span id="hud-crowd" class="hud-val mono">0 / 0</span>
+        </div>
+        <div class="hud-chip">
+          <span class="hud-label">LIGHTING</span>
+          <span id="hud-lighting" class="hud-val mono">OFF</span>
+        </div>
+      </div>
+
+      <div class="stage-hud-bottom">
+        <span id="hud-rig-summary" class="mono">L/R: 2 LA • 2 LP • 2 SUB</span>
+        <span id="hud-crew-status" class="mono">CREW: STANDBY</span>
+      </div>
+    </section>
+
+    <!-- NAVIGASI TENDA OPERATOR (FOH) & MANAJEMEN -->
+    <nav id="main-tabs" role="tablist">
+      <button class="tab-btn active" data-tab="panel-mixer" role="tab">MIXER FOH</button>
+      <button class="tab-btn" data-tab="panel-dlms" role="tab">DLMS / EQ</button>
+      <button class="tab-btn" data-tab="panel-power" role="tab">POWER AMP</button>
+      <button class="tab-btn" data-tab="panel-rig" role="tab">RIG & CREW</button>
+      <button class="tab-btn" data-tab="panel-schedule" role="tab">JADWAL</button>
+    </nav>
+
+    <!-- DECK KONTROL UTAMA -->
+    <main id="control-deck">
+      <!-- ================= PANEL 1: MIXER FOH & PLAYER ================= -->
+      <section id="panel-mixer" class="deck-panel active">
+        <!-- Unit Pemutar Musik FOH -->
+        <div class="rack-unit">
+          <div class="rack-header">
+            <span class="rack-title">FOH MEDIA DECK // PLAYBACK</span>
+            <span id="mixer-model-badge" class="rack-model mono">M32-PRO 32CH</span>
+          </div>
+
+          <div class="player-lcd">
+            <div class="lcd-row">
+              <span id="track-title" class="lcd-track mono">NO TRACK LOADED — PILIH SUMBER AUDIO</span>
+              <span id="track-time" class="lcd-time mono">00:00</span>
+            </div>
+            <input type="range" id="track-progress" class="lcd-seek" min="0" max="100" value="0" />
+          </div>
+
+          <div class="player-sources">
+            <select id="builtin-track-select" class="pro-select">
+              <option value="dangdut_check">Simulasi Audio: Dangdut Koplo Live</option>
+              <option value="rock_check">Simulasi Audio: Rock Stage Band</option>
+              <option value="jazz_check">Simulasi Audio: Jazz Acoustic Live</option>
+              <option value="sub_test">Cek Sound: Sub Horeg Sweep (35-90Hz)</option>
+              <option value="pink_noise">Cek Sound: Pink Noise Kalibrasi RTA</option>
+            </select>
+            <label class="pro-btn file-btn">
+              <span>+ MP3/WAV</span>
+              <input type="file" id="audio-file-input" accept="audio/*" hidden />
+            </label>
+          </div>
+
+          <div class="player-transport">
+            <button id="btn-play-pause" class="pro-btn btn-accent">▶ PLAY</button>
+            <button id="btn-stop-audio" class="pro-btn">■ STOP</button>
+            <button id="btn-loop-audio" class="pro-btn active">↻ LOOP</button>
+            <select id="select-acoustic-env" class="pro-select env-select" title="Simulasi Akustik Headset">
+              <option value="auto">Akustik: Auto Venue</option>
+              <option value="outdoor">Lapangan (Outdoor)</option>
+              <option value="indoor">Gedung (Indoor)</option>
+              <option value="dry">Direct FOH (Dry)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- FOH Console Strips -->
+        <div class="rack-unit">
+          <div class="rack-header">
+            <span class="rack-title">FOH CONSOLE // MASTER SECTION</span>
+            <div class="header-indicators">
+              <span class="led-group"><i id="led-mixer-sig" class="led led-green"></i>SIG</span>
+              <span class="led-group"><i id="led-mixer-clip" class="led led-red"></i>CLIP</span>
+              <button id="btn-link-lr" class="mini-toggle active">LINK L/R</button>
+            </div>
+          </div>
+
+          <div class="mixer-console-grid">
+            <!-- Channel 1: Input Music -->
+            <div class="channel-strip">
+              <span class="ch-label">INPUT</span>
+              <div class="knob-mini-wrap">
+                <label class="micro-lbl">TRIM</label>
+                <input type="range" id="mix-input-gain" class="h-slider" min="0" max="150" value="100" />
+              </div>
+              <div class="fader-track-wrap">
+                <input type="range" id="mix-music-fader" class="v-fader" min="0" max="120" value="85" />
+              </div>
+              <span id="val-music-fader" class="mono fader-val">0 dB</span>
+              <button id="btn-mute-music" class="mute-btn">MUTE</button>
+            </div>
+
+            <!-- Channel 2: Aux Sub Send -->
+            <div class="channel-strip">
+              <span class="ch-label">AUX SUB</span>
+              <div class="knob-mini-wrap">
+                <label class="micro-lbl">PUNCH</label>
+                <input type="range" id="mix-sub-punch" class="h-slider" min="0" max="100" value="50" />
+              </div>
+              <div class="fader-track-wrap">
+                <input type="range" id="mix-sub-send" class="v-fader" min="0" max="120" value="85" />
+              </div>
+              <span id="val-sub-send" class="mono fader-val">0 dB</span>
+              <button id="btn-mute-sub-send" class="mute-btn">MUTE</button>
+            </div>
+
+            <!-- Master Left -->
+            <div class="channel-strip master-strip">
+              <span class="ch-label">MAIN L</span>
+              <div class="vu-column" id="vu-master-l"></div>
+              <div class="fader-track-wrap">
+                <input type="range" id="mix-master-l" class="v-fader fader-red" min="0" max="120" value="80" />
+              </div>
+              <span id="val-master-l" class="mono fader-val">0 dB</span>
+              <button id="btn-mute-l" class="mute-btn">MUTE L</button>
+            </div>
+
+            <!-- Master Right -->
+            <div class="channel-strip master-strip">
+              <span class="ch-label">MAIN R</span>
+              <div class="vu-column" id="vu-master-r"></div>
+              <div class="fader-track-wrap">
+                <input type="range" id="mix-master-r" class="v-fader fader-red" min="0" max="120" value="80" />
+              </div>
+              <span id="val-master-r" class="mono fader-val">0 dB</span>
+              <button id="btn-mute-r" class="mute-btn">MUTE R</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PANEL 2: DLMS / CROSSOVER & EQ ================= -->
+      <section id="panel-dlms" class="deck-panel">
+        <div class="rack-unit">
+          <div class="rack-header">
+            <span class="rack-title">DLMS // 4-WAY DIGITAL CROSSOVER</span>
+            <span id="dlms-model-badge" class="rack-model mono">DRIVE-4800 PRO</span>
+          </div>
+
+          <div class="preset-bar">
+            <select id="dlms-preset-select" class="pro-select">
+              <option value="flat">Preset: Flat Standard</option>
+              <option value="dangdut">Preset: Dangdut Horeg (Sub Tebal)</option>
+              <option value="rock">Preset: Rock Live (Low-Mid Punch)</option>
+              <option value="jazz">Preset: Jazz Warm & Clarity</option>
+            </select>
+            <button id="btn-reset-dlms" class="pro-btn">RESET</button>
+          </div>
+
+          <div class="xover-grid">
+            <!-- SUB BAND -->
+            <div class="xover-band">
+              <div class="band-head">
+                <span class="band-name">OUT 1: SUB</span>
+                <button id="btn-mute-band-sub" class="mini-mute">ON</button>
+              </div>
+              <div class="param-row">
+                <label>GAIN <span id="val-xsub-gain" class="mono">0 dB</span></label>
+                <input type="range" id="dlms-sub-gain" class="h-slider" min="-15" max="12" step="0.5" value="0" />
+              </div>
+              <div class="param-row">
+                <label>LPF CUT <span id="val-xsub-freq" class="mono">95 Hz</span></label>
+                <input type="range" id="dlms-sub-lpf" class="h-slider" min="50" max="160" step="5" value="95" />
+              </div>
+            </div>
+
+            <!-- LOWPACK BAND -->
+            <div class="xover-band">
+              <div class="band-head">
+                <span class="band-name">OUT 2: LOWPACK</span>
+                <button id="btn-mute-band-low" class="mini-mute">ON</button>
+              </div>
+              <div class="param-row">
+                <label>GAIN <span id="val-xlow-gain" class="mono">0 dB</span></label>
+                <input type="range" id="dlms-low-gain" class="h-slider" min="-15" max="12" step="0.5" value="0" />
+              </div>
+              <div class="param-row">
+                <label>CENTER <span id="val-xlow-freq" class="mono">180 Hz</span></label>
+                <input type="range" id="dlms-low-freq" class="h-slider" min="100" max="320" step="10" value="180" />
+              </div>
+            </div>
+
+            <!-- MID BAND -->
+            <div class="xover-band">
+              <div class="band-head">
+                <span class="band-name">OUT 3: MID ARRAY</span>
+                <button id="btn-mute-band-mid" class="mini-mute">ON</button>
+              </div>
+              <div class="param-row">
+                <label>GAIN <span id="val-xmid-gain" class="mono">0 dB</span></label>
+                <input type="range" id="dlms-mid-gain" class="h-slider" min="-15" max="12" step="0.5" value="0" />
+              </div>
+              <div class="param-row">
+                <label>CENTER <span id="val-xmid-freq" class="mono">1.2 kHz</span></label>
+                <input type="range" id="dlms-mid-freq" class="h-slider" min="400" max="3000" step="100" value="1200" />
+              </div>
+            </div>
+
+            <!-- HIGH BAND -->
+            <div class="xover-band">
+              <div class="band-head">
+                <span class="band-name">OUT 4: HIGH TWEETER</span>
+                <button id="btn-mute-band-high" class="mini-mute">ON</button>
+              </div>
+              <div class="param-row">
+                <label>GAIN <span id="val-xhigh-gain" class="mono">0 dB</span></label>
+                <input type="range" id="dlms-high-gain" class="h-slider" min="-15" max="12" step="0.5" value="0" />
+              </div>
+              <div class="param-row">
+                <label>HPF CUT <span id="val-xhigh-freq" class="mono">3.5 kHz</span></label>
+                <input type="range" id="dlms-high-hpf" class="h-slider" min="2000" max="8000" step="250" value="3500" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Master Graphic EQ -->
+        <div class="rack-unit">
+          <div class="rack-header">
+            <span class="rack-title">FOH MASTER GRAPHIC EQ</span>
+            <button id="btn-reset-eq" class="mini-toggle">FLAT EQ</button>
+          </div>
+          <div class="geq-grid">
+            <div class="geq-col">
+              <span id="val-eq-60" class="mono geq-val">0</span>
+              <input type="range" id="eq-60" class="v-fader geq-fader" min="-12" max="12" value="0" />
+              <span class="geq-freq mono">60Hz</span>
+            </div>
+            <div class="geq-col">
+              <span id="val-eq-250" class="mono geq-val">0</span>
+              <input type="range" id="eq-250" class="v-fader geq-fader" min="-12" max="12" value="0" />
+              <span class="geq-freq mono">250Hz</span>
+            </div>
+            <div class="geq-col">
+              <span id="val-eq-1k" class="mono geq-val">0</span>
+              <input type="range" id="eq-1k" class="v-fader geq-fader" min="-12" max="12" value="0" />
+              <span class="geq-freq mono">1kHz</span>
+            </div>
+            <div class="geq-col">
+              <span id="val-eq-4k" class="mono geq-val">0</span>
+              <input type="range" id="eq-4k" class="v-fader geq-fader" min="-12" max="12" value="0" />
+              <span class="geq-freq mono">4kHz</span>
+            </div>
+            <div class="geq-col">
+              <span id="val-eq-12k" class="mono geq-val">0</span>
+              <input type="range" id="eq-12k" class="v-fader geq-fader" min="-12" max="12" value="0" />
+              <span class="geq-freq mono">12kHz</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PANEL 3: POWER AMPLIFIER (SAYAP L & R) ================= -->
+      <section id="panel-power" class="deck-panel">
+        <div class="rack-toolbar">
+          <span class="toolbar-info">Posisi: Belakang Sayap Sound L &amp; R</span>
+          <div class="toolbar-actions">
+            <button id="btn-sync-amps" class="mini-toggle active">SYNC L/R</button>
+            <button id="btn-reset-all-protect" class="mini-toggle danger-toggle">RESET PROTECT</button>
+          </div>
+        </div>
+
+        <div class="wing-rack-group">
+          <h3 class="wing-title">RACK POWER — SAYAP KIRI (LEFT WING)</h3>
+          <div id="amp-rack-left" class="amp-rack-list"></div>
+        </div>
+
+        <div class="wing-rack-group">
+          <h3 class="wing-title">RACK POWER — SAYAP KANAN (RIGHT WING)</h3>
+          <div id="amp-rack-right" class="amp-rack-list"></div>
+        </div>
+      </section>
+
+      <!-- ================= PANEL 4: RIGGING, BOX & CREW ================= -->
+      <section id="panel-rig" class="deck-panel">
+        <!-- Konfigurasi Panggung -->
+        <div class="rack-unit">
+          <div class="rack-header">
+            <span class="rack-title">PANGGUNG & KONSEP ACARA</span>
+          </div>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label>Ukuran Panggung</label>
+              <select id="select-stage-size" class="pro-select">
+                <option value="small">Kecil (6x4m — Semi Rigging)</option>
+                <option value="medium" selected>Sedang (10x8m — Rigging Standar)</option>
+                <option value="large">Besar (16x12m — Full Konser)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label>Model Panggung</label>
+              <select id="select-stage-theme" class="pro-select">
+                <option value="dangdut">Dangdut / Orkes</option>
+                <option value="rock">Rock / Festival</option>
+                <option value="jazz">Jazz / Lounge</option>
+                <option value="formal">Penyambutan / Formal</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Penataan Box Sound -->
+        <div class="rack-unit">
+          <div class="rack-header">
+            <span class="rack-title">PENATAAN BOX SOUND (PER SAYAP)</span>
+            <select id="select-edit-wing" class="mini-select">
+              <option value="both">Kiri + Kanan (Simetris)</option>
+              <option value="left">Sayap Kiri (L) Saja</option>
+              <option value="right">Sayap Kanan (R) Saja</option>
+            </select>
+          </div>
+
+          <div class="rig-item-row">
+            <div class="rig-meta">
+              <strong>Line Array (Mid-High)</strong>
+              <select id="select-la-model" class="mini-select"></select>
+            </div>
+            <div class="stepper">
+              <button class="step-btn" data-box="lineArray" data-dir="-1">−</button>
+              <span id="val-la-count" class="mono step-val">2</span>
+              <button class="step-btn" data-box="lineArray" data-dir="1">+</button>
+            </div>
+          </div>
+
+          <div class="rig-item-row">
+            <div class="rig-meta">
+              <strong>Lowpack (Low-Mid)</strong>
+              <select id="select-lp-model" class="mini-select"></select>
+            </div>
+            <div class="stepper">
+              <button class="step-btn" data-box="lowpack" data-dir="-1">−</button>
+              <span id="val-lp-count" class="mono step-val">2</span>
+              <button class="step-btn" data-box="lowpack" data-dir="1">+</button>
+            </div>
+          </div>
+
+          <div class="rig-item-row">
+            <div class="rig-meta">
+              <strong>Subwoofer (Sub Bass)</strong>
+              <select id="select-sub-model" class="mini-select"></select>
+            </div>
+            <div class="stepper">
+              <button class="step-btn" data-box="subwoofer" data-dir="-1">−</button>
+              <span id="val-sub-count" class="mono step-val">2</span>
+              <button class="step-btn" data-box="subwoofer" data-dir="1">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alat Power, Mixer & Acc -->
+        <div class="rack-unit">
+          <div class="rack-header">
+            <span class="rack-title">ALAT POWER AMPLIFIER & FOH</span>
+          </div>
+
+          <div class="rig-item-row">
+            <div class="rig-meta">
+              <strong>Unit Power Amp / Sayap</strong>
+              <select id="select-amp-model" class="mini-select"></select>
+            </div>
+            <div class="stepper">
+              <button id="btn-amp-minus" class="step-btn">−</button>
+              <span id="val-amp-count" class="mono step-val">3</span>
+              <button id="btn-amp-plus" class="step-btn">+</button>
+            </div>
+          </div>
+
+          <div id="rig-load-status" class="load-indicator status-ok mono">
+            BEBAN IDEAL: 1 Power menangani maks 2 Box (4Ω)
+          </div>
+
+          <div class="form-grid-2 mt-8">
+            <div class="form-field">
+              <label>Mixer FOH (Tenda)</label>
+              <select id="select-mixer-model" class="pro-select"></select>
+            </div>
+            <div class="form-field">
+              <label>Acc / DLMS (Tenda)</label>
+              <select id="select-dlms-model" class="pro-select"></select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Perintah Crew Sound System -->
+        <div class="rack-unit">
+          <div class="rack-header">
+            <span class="rack-title">MANAJEMEN CREW SOUND</span>
+            <span id="crew-count-badge" class="rack-model mono">4 CREW AKTIF</span>
+          </div>
+          <div class="crew-status-box">
+            <div class="crew-row">
+              <span id="crew-status-text">Crew siap menerima perintah loading / bongkar.</span>
+              <span id="crew-pct" class="mono">100%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div id="crew-progress-bar" class="progress-bar-fill" style="width: 100%"></div>
+            </div>
+          </div>
+          <div class="crew-actions">
+            <button id="btn-crew-load" class="pro-btn btn-accent">LOADING & PASANG</button>
+            <button id="btn-crew-check" class="pro-btn">CEK KABEL & FASE</button>
+            <button id="btn-crew-teardown" class="pro-btn btn-danger">BONGKAR ALAT</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= PANEL 5: JADWAL JOB & CEK SOUND ================= -->
+      <section id="panel-schedule" class="deck-panel">
+        <div class="rack-unit">
+          <div class="rack-header">
+            <span class="rack-title">KALENDER & STATUS OPERASIONAL</span>
+            <span id="sim-date-display" class="rack-model mono">MINGGU 1 • HARI 1</span>
+          </div>
+          <div class="schedule-controls">
+            <button id="btn-check-sound-mode" class="pro-btn">MODE CEK SOUND (LIBUR)</button>
+            <button id="btn-next-day" class="pro-btn btn-accent">HARI BERIKUTNYA ⏭</button>
+          </div>
+        </div>
+
+        <!-- Job Aktif -->
+        <div id="active-job-card" class="rack-unit">
+          <div class="rack-header">
+            <span class="rack-title">EVENT AKTIF SAAT INI</span>
+          </div>
+          <div id="active-job-body" class="job-body">
+            <p class="muted-text">Tidak ada job aktif. Mode Cek Sound terbuka untuk tes alat & atur preset.</p>
+          </div>
+        </div>
+
+        <!-- Daftar Tawaran Job -->
+        <div class="rack-unit">
+          <div class="rack-header">
+            <span class="rack-title">JADWAL & TAWARAN PENYEWA (RANDOM)</span>
+            <button id="btn-refresh-jobs" class="mini-toggle">CARI JOB</button>
+          </div>
+          <div id="job-list-container" class="job-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: UBAH NAMA SOUND SYSTEM -->
+  <div id="modal-brand" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h4>IDENTITAS SOUND SYSTEM</h4>
+        <button id="btn-close-brand" class="close-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <label for="input-brand-name">Nama Rental / Sound System Anda:</label>
+        <input type="text" id="input-brand-name" class="pro-input" maxlength="24" value="KEONZA AUDIO" />
+        <p class="modal-hint">Nama ini akan tampil di header FOH dan banner panggung.</p>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-save-brand" class="pro-btn btn-accent">SIMPAN NAMA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFIKASI REAL-TIME -->
+  <div id="toast-container"></div>
+
+  <!-- ENTRY POINT JAVASCRIPT MODULAR -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
