@@ -1,0 +1,358 @@
+/* =========================================================
+   KEONZA AUDIO — BASE THEME (PRO-AUDIO DARK INDUSTRIAL)
+   Mobile-First Portrait Architecture
+   ========================================================= */
+
+:root {
+  --bg-chassis: #0b0d10;
+  --bg-panel: #15181e;
+  --bg-panel-alt: #1c2028;
+  --bg-inset: #0e1014;
+  --border-metal: #2a303a;
+  --border-light: #3b4351;
+
+  --text-primary: #e6eaf0;
+  --text-secondary: #9aa3b2;
+  --text-muted: #656e7d;
+
+  --accent-amber: #f59e0b;
+  --accent-cyan: #38bdf8;
+  --led-green: #22c55e;
+  --led-yellow: #eab308;
+  --led-red: #ef4444;
+  --led-protect: #ff1744;
+
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Roboto Mono", Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background-color: #050608;
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 13px;
+  line-height: 1.4;
+  overflow: hidden;
+  user-select: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.mt-8 {
+  margin-top: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Portrait Container: Fullscreen di HP, Proporsional Portrait di Desktop */
+#app-shell {
+  width: 100%;
+  max-width: 480px;
+  height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-chassis);
+  border-left: 1px solid #1b1f26;
+  border-right: 1px solid #1b1f26;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ================= TOP BAR ================= */
+#top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  background: linear-gradient(180deg, #1b1f27 0%, #12151a 100%);
+  border-bottom: 1px solid var(--border-metal);
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.brand-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.brand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+}
+
+.brand-btn .edit-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #4b5563;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.7);
+  flex-shrink: 0;
+}
+
+.status-dot.online {
+  background-color: var(--led-green);
+  box-shadow: 0 0 8px var(--led-green);
+}
+
+.meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.badge {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  padding: 2px 5px;
+  border-radius: 2px;
+  background-color: #20252f;
+  border: 1px solid #323946;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+}
+
+.badge-standby {
+  border-color: rgba(56, 189, 248, 0.45);
+  color: var(--accent-cyan);
+}
+
+.badge-live {
+  border-color: rgba(239, 68, 68, 0.6);
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #fca5a5;
+}
+
+/* Main Audio Power Button */
+.power-main-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 52px;
+  padding: 5px 8px;
+  background: linear-gradient(180deg, #272c36 0%, #191d24 100%);
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.power-main-btn .pwr-icon {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.power-main-btn .pwr-text {
+  font-size: 9px;
+  font-weight: 800;
+  margin-top: 2px;
+  letter-spacing: 0.5px;
+}
+
+.power-main-btn.active {
+  background: linear-gradient(180deg, #166534 0%, #14532d 100%);
+  border-color: var(--led-green);
+  color: #dcfce7;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+}
+
+/* ================= NAVIGATION TABS ================= */
+#main-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background-color: #101318;
+  border-top: 1px solid var(--border-metal);
+  border-bottom: 1px solid var(--border-metal);
+  flex-shrink: 0;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  border-right: 1px solid #1e232c;
+  color: var(--text-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 10px 2px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.tab-btn:last-child {
+  border-right: none;
+}
+
+.tab-btn.active {
+  background-color: var(--bg-panel);
+  color: var(--accent-amber);
+  box-shadow: inset 0 -2px 0 var(--accent-amber);
+}
+
+/* ================= DECK CONTAINER ================= */
+#control-deck {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 10px;
+  background-color: var(--bg-chassis);
+  -webkit-overflow-scrolling: touch;
+}
+
+.deck-panel {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 20px;
+}
+
+.deck-panel.active {
+  display: flex;
+}
+
+/* ================= REUSABLE PRO CONTROLS ================= */
+.pro-btn {
+  background: linear-gradient(180deg, #2a303b 0%, #1d2129 100%);
+  border: 1px solid var(--border-light);
+  border-radius: 3px;
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 7px 10px;
+  cursor: pointer;
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+
+.pro-btn:active {
+  transform: translateY(1px);
+  filter: brightness(0.92);
+}
+
+.pro-btn.active {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.pro-btn.btn-accent {
+  background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+  border-color: #f59e0b;
+  color: #fff;
+}
+
+.pro-btn.btn-danger {
+  background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
+  border-color: #ef4444;
+  color: #fee2e2;
+}
+
+.pro-select,
+.pro-input {
+  width: 100%;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-metal);
+  border-radius: 3px;
+  color: var(--text-primary);
+  font-size: 11px;
+  padding: 7px 8px;
+  outline: none;
+}
+
+.pro-select:focus,
+.pro-input:focus {
+  border-color: var(--accent-amber);
+}
+
+.mini-select {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-metal);
+  border-radius: 2px;
+  color: var(--text-secondary);
+  font-size: 10px;
+  padding: 3px 5px;
+}
+
+.mini-toggle {
+  background-color: #1f242d;
+  border: 1px solid var(--border-metal);
+  border-radius: 2px;
+  color: var(--text-secondary);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 7px;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+}
+
+.mini-toggle.active {
+  background-color: rgba(245, 158, 11, 0.16);
+  border-color: var(--accent-amber);
+  color: var(--accent-amber);
+}
+
+.mini-toggle.danger-toggle {
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fca5a5;
+}
+
+.muted-text {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+/* Custom Range Sliders */
+input[type="range"].h-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  background: #090b0e;
+  border: 1px solid #2c333f;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type="range"].h-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #9ca3af 0%, #4b5563 100%);
+  border: 1px solid #d1d5db;
+  cursor: pointer;
+}
